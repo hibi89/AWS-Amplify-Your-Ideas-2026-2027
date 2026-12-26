@@ -7,7 +7,7 @@ A8363F570D7A59E9E2D8A22CD27ABEFBBC981F142ED408AC5B3BEA0F7DF06663  SKILL.md
 SHA256 / installed Windows files, before line ending normalization
 Runtime: Node v24.22.3
 Static payload / bytes
-app.mjs  12714
+app.mjs  13287
 engine.mjs  6952
-index.html  4089
-style.css  8612
+index.html  8722
+style.css  11438

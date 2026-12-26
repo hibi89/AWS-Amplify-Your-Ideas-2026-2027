@@ -12,13 +12,14 @@ function load(){
 function set(next){
  c=validate(next);history.replaceState(null,'',link(c));render()
 }
-const caption={close:'One seat. Two stories.',cancel:'Will Sam get the seat?',join:'A queue is not an offer.'}
 const explanation={close:'The entire class closed.',cancel:'The class is still running.',join:'Sam is waiting for a seat.'}
 const names={close:'Class closes',cancel:'One booking cancelled',join:'Waitlist entry'}
 function draw(index){
  position=index
  const row=results.selected.rows[index],{l,r,status}=row
  $('tag').textContent=l.open?'OPEN':'CLOSED'
+ document.querySelector('.art').dataset.occupied=String(!l.vacant)
+ $('tag').classList.toggle('open',l.open)
  $('seat').textContent='0'+l.vacant
  $('label').textContent=l.vacant?'vacant seat':'vacant seats'
  $('hint').textContent=!l.valid||!r.valid?'Step unavailable here.':explanation[l.event]|| (l.waiting?'Sam is on the waitlist.':'No one is waiting.')
@@ -27,12 +28,14 @@ function draw(index){
  $('status').className='chip '+(ok(status)||status==='Outside rule'?'':'bad')
  $('inboxes').innerHTML=[l,r].map((x,i)=>{
   const g=i?row.b:row.a,wrong=g&&g!=='Kept',sent=x.inbox.length
+  const symbol=sent?'<path d="M3 5h18v14H3zM3 6l9 7 9-7"/>':'<path d="M3 12l3-8h12l3 8v7H3zM3 12h5l1 3h6l1-3h5"/>'
   const title=!x.valid?'Action unavailable':sent?'“Sam, a spot is yours!”':'No offer sent'
-  return '<article class="'+(wrong?'wrong':'')+'"><div class="version">'+(i?'B · ':'A · ')+builds[i?c.b:c.a]+'</div><div class="result"><span aria-hidden="true" class="bubble">'+(sent?'✉':'–')+'</span><div><b>'+title+'</b><p>'+(g||'Not scored')+' · '+(sent?sent+' offer'+(sent===1?'':'s')+' at +'+x.inbox.join(', +')+' min':'0 offers this step')+'</p></div></div></article>'
+  return '<article class="'+(wrong?'wrong':'')+'"><div class="version"><span>'+(i?'B':'A')+'</span>'+builds[i?c.b:c.a]+'</div><div class="result"><span aria-hidden="true" class="bubble">'+'<svg viewBox="0 0 24 24">'+symbol+'</svg>'+'</span><div><b>'+title+'</b><p>'+(g||'Not scored')+' · '+(sent?sent+' offer'+(sent===1?'':'s')+' at +'+x.inbox.join(', +')+' min':'0 offers this step')+'</p></div></div></article>'
  }).join('')
  Array.from($('tape').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ $('detail').classList.toggle('warn',status==='Regression'||status==='Pre-existing')
  $('detail').textContent=({
-  Regression:'Both screens show '+l.vacant+' vacant. Only B breaks the promise. '+row.b+'.',
+  Regression:({close:'The class is closed. Version B mistook an empty seat for permission to invite Sam.',cancel:'The class is open. Version B broke the timing or delivery rule. '+row.b+'.',join:'Sam joined the waitlist. Version B offered a seat that is still booked.'})[c.trigger],
   'Pre-existing':'Both versions violate this rule. Check the original before blaming the patch.',
   'Invalid step':'This sequence cannot run. Edit the steps before drawing a conclusion.',
   'State mismatch':'The versions reached different waitlist states. Inspect earlier steps.',
@@ -43,8 +46,9 @@ function draw(index){
 function stop(){clearInterval(timer);timer=null;$('replay').textContent='↻  Replay'}
 function render(){
  stop();results=suite(c)
- $('twin').textContent=c.trigger==='cancel'?'Compare closure ⇄':'Compare cancellation ⇄'
- $('headline').textContent=caption[c.trigger];$('quote').textContent=sentence(c)
+ $('twin').textContent=c.trigger==='cancel'?'Try class closure ⇄':'Try one cancellation ⇄'
+ const split={close:['One seat.','Two stories.'],cancel:['Will Sam','get the seat?'],join:['A queue','is not an offer.']}[c.trigger]
+ $('headline').innerHTML=split[0]+' <em>'+split[1]+'</em>';$('quote').textContent=sentence(c)
  $('tape').replaceChildren(...c.steps.map((e,i)=>{
   const b=document.createElement('button');b.innerHTML='<span class="stamp">'+String(i+1).padStart(2,'0')+'</span>'+events[e];b.onclick=()=>{stop();draw(i)};return b
  }))

@@ -23,10 +23,14 @@ with sync_playwright() as pw:
             p.on('pageerror',lambda e:errors.append(str(e)))
             p.on('request',lambda r: errors.append(r.url) if not r.url.startswith(url) and not r.url.startswith('blob:') else None)
             def fits():
-                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('dialog[open],button,article,.poster .row,.print>div,.panel')].every(e=>e.scrollWidth<=e.clientWidth+1)"),(engine.name,w,p.evaluate("[...document.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).slice(0,6).map(x=>x.tagName+x.id)"))
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('dialog[open],button,article,.poster .row,.caption,.panel')].every(e=>e.scrollWidth<=e.clientWidth+1)"),(engine.name,w,p.evaluate("[...document.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).slice(0,6).map(x=>x.tagName+x.id)"))
             p.goto(url)
             assert p.inner_text('#status')=='Regression'
             fits()
+            assert p.evaluate("""[...document.querySelectorAll('.panel .bubble,.panel .result b,.panel button,.stub button')].every(el=>{
+                const r=el.getBoundingClientRect()
+                return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+            })"""),(engine.name,w,'covered control or inbox')
             p.click('#mini');p.click('#use')
             assert p.locator('#tape button').count()==3
             saved=p.url
@@ -60,4 +64,3 @@ with sync_playwright() as pw:
         browser.close()
     assert ran>0
 server.shutdown()
-
