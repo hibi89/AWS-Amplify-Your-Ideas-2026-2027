@@ -1,5 +1,7 @@
 # One seat, two stories: the booking bug that passes a screen check
 
+[Try KEEPWORD on AWS Amplify](https://keepword-studio.amplify.app/)
+
 Imagine Sam standing outside a dark ceramics studio, phone in hand. A message says a place has opened up. The instructor called off the entire class an hour ago. Both the instructor and the booking software believe they did the right thing.
 
 That is the fictional incident behind KEEPWORD, my entry for Amplify Your Ideas in workplace efficiency. I built it for the person who owns the rule but rarely owns the release process. A small studio owner can explain exactly what should happen when a class closes. Turning that sentence into something a developer can reproduce after every change takes more work.

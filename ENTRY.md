@@ -1,5 +1,7 @@
 # Builder Center submission copy · draft
 
+[Try KEEPWORD on AWS Amplify](https://keepword-studio.amplify.app/)
+
 **Project** — KEEPWORD · One seat, two stories
 
 **Category** — #workplace-efficiency
@@ -18,4 +20,4 @@ Open the demo and look at the two inboxes. Use Find shortest replay, then Use th
 
 **Before sending**
 
-Verify the free Amplify endpoint and its anonymous availability throughout judging. Record the actual hosting plan and update the cost paragraph if needed. Attach the public demo under three minutes with the competition name spoken aloud and #AWSAmplifyCompetition first in its description. Complete the Builder Center entry and confirm receipt.
+Recheck anonymous access before submission and throughout judging. Attach the public demo under three minutes with the competition name spoken aloud and #AWSAmplifyCompetition first in its description. Complete the Builder Center entry and confirm receipt.

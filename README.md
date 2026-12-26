@@ -1,5 +1,7 @@
 # KEEPWORD · SOVIA Release Lab
 
+[Try KEEPWORD on AWS Amplify](https://keepword-studio.amplify.app/)
+
 **One seat. Two stories.** A ceramics studio closes a class. Its booking system reports a vacancy and invites Sam to a class that no longer exists. KEEPWORD lets the owner catch this before accepting an update.
 
 [Amplify Your Ideas](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas) · #workplace-efficiency · [Blueprint](DESIGN.md) · [한국어](DESIGN.ko.md) · [Toolkit evidence](evidence/toolkit.md) · [Article draft](ARTICLE.md)
@@ -28,6 +30,6 @@ For browser QA install Python Playwright and its browsers, then run `python brow
 
 ## Hosting
 
-Amplify Gen 3 prebuilt static site. Serve only `public/` with index.html at its root. See [release guide](evidence/toolkit.md). Deployment and contest submission require separate verification.
+Amplify Gen 3 prebuilt static site. Serve only `public/` with index.html at its root. See [release guide](evidence/toolkit.md). The console reported a successful production deployment. Contest submission is separate.
 
 [MIT](LICENSE) · IL LABS · 2026

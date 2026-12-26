@@ -17,7 +17,15 @@ How the skill changed the build:
 3. Applied deployment-deploy.md isolation to the artifact. Tests, documentation and raw observations are outside the web root. The HTML CSP prevents outgoing application connections and external scripts. The browser test checks requests and failures.
 4. The local build is reproducible separately from any hosting claim. Use a verified free Basic account only. Never opt into paid plans or overages.
 
-## CLI route for a fresh authorized workspace
+## Production verification · 2026-12-26
+
+[KEEPWORD](https://keepword-studio.amplify.app/) was deployed through the Amplify Gen 3 console in ap-southeast-2 using a prebuilt ZIP of the four files from public/ at commit a685999. The console reported Succeeded. No remote build, database, authentication, Git integration or paid upgrade was selected. This is a manual deployment. Git pushes do not update it.
+
+Unauthenticated HTTPS requests returned 200 and identical bytes for all four files. The deployed site passed the Chromium checks at 320, 390, 768, 1024 and 1440 CSS pixels, including the saved replay URL, repair, valid cancellation, missed notification and export. The three-engine matrix in browser.txt is local.
+
+Reproduce with `python browser_test.py https://keepword-studio.amplify.app/ chromium`.
+
+## Alternative CLI route for a fresh authorized workspace
 
 Run from the project root with a current AWS CLI v2 and Node 22+. Use the same supported region throughout. Authenticate if required. Check that the name is unused, or confirm ownership before reusing an existing app. Do not overwrite another app.
 
