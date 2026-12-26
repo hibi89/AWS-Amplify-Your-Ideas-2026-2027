@@ -33,3 +33,7 @@ Document installation and actual use of the AWS Agent Toolkit Amplify skill. Ver
 ## Scope
 
 This design baseline contains no implementation, live credentials, third-party datasets or benchmark results. Verify current event rules and asset permissions before release.
+
+## Scope and evidence
+
+Use explicit acceptance rules without the standalone SOVIA ML engine. Document what runs, what inspired the design, and what was used only to verify it. Link each measured result to a reproducible case.
