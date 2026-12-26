@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self' data:">
+<title>KEEPWORD — Booking rehearsal</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+</head><body>
+<header><nav><b class="word"><i></i>KEEPWORD</b><span class="desk">SOVIA &nbsp; / &nbsp; RELEASE LAB</span><button aria-label="How it works" id="guide">How it works</button><button id="share">Share test ↗</button></nav></header>
+<main>
+<div class="top"><div><small>01 &nbsp; / &nbsp; STUDIO OPERATIONS</small><h1 id="headline">One seat. Two stories.</h1></div><div class="toptools"><button class="outlined" id="edit">Edit promise &nbsp; ✎</button><button class="primary" id="own">Check my results ↗</button></div></div>
+<section class="rule"><span class="flag">YOUR PROMISE</span><strong id="quote"></strong><button id="change">Switch case ↓</button></section>
+<div class="stage">
+<section class="poster">
+<div class="row"><small>STUDIO 08 &nbsp; / &nbsp; CERAMICS</small><b class="tag" id="tag"></b></div>
+<div class="print"><div><strong id="seat"></strong><h2 id="label"></h2><p id="hint"></p></div>
+<svg viewBox="0 0 300 300" role="img" aria-label="A blue studio chair in the afternoon sun">
+<defs><pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#122272" stroke-width="1.5"/></pattern></defs>
+<circle cx="163" cy="135" r="120" fill="#ff693c"/><path d="M0 235L172 188 300 225V300H0" fill="url(#lines)"/>
+<path d="M21 266L171 218 280 247 130 294Z" fill="#101f65" opacity=".23"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#12236c" stroke-width="11">
+<path d="M116 62L135 155 122 221M223 44L239 137 249 235M80 183L69 253M189 196L191 271"/>
+</g>
+<path d="M101 62Q145 29 218 32Q232 31 235 47L240 81Q240 90 229 89Q162 87 115 114Q107 118 105 109L96 75Q94 65 101 62" fill="#203be8"/>
+<path d="M98 68Q154 36 227 37" stroke="#98baff" stroke-width="3" fill="none"/>
+<path d="M71 166L132 138 246 150 246 162Q245 169 236 175L193 203Q184 208 171 205L79 185Q68 182 71 166" fill="#12236c"/>
+<path d="M76 161L124 131Q130 127 142 128L237 143Q255 146 240 157L193 190Q184 196 171 193L81 175Q62 171 76 161" fill="#2845ff"/>
+<path d="M72 169L171 192Q183 195 193 190L243 155" stroke="#86a9ff" stroke-width="3" fill="none"/>
+<text x="150" y="77" fill="white" transform="rotate(-10 150 77)" font-size="23" font-weight="900">08</text></svg></div>
+<div class="tear"></div><div class="row stub"><strong id="action"></strong><button id="twin"></button></div>
+</section>
+<section class="panel">
+<div class="row"><small>MOCK INBOX &nbsp; / &nbsp; SAM</small><span class="chip" id="status"></span></div>
+<div id="inboxes" aria-live="polite"></div>
+<div class="row controls"><button id="replay">↻ &nbsp; Replay</button><button class="primary" id="fix">Test the fix →</button></div>
+</section></div>
+<section class="ribbon"><div class="row"><h2>Replay tape</h2><button id="mini"></button></div><div id="tape"></div><p id="detail"></p></section>
+<section class="matrix"><div class="row"><h2>Release checks</h2><button id="export">Export evidence ↓</button></div><p id="summary"></p><div id="checks"></div>
+<div class="trap"><div><small>COUNTEREXAMPLE &nbsp; / &nbsp; THE SILENT FIX</small><h2 id="lesson"></h2><p id="consequence"></p></div><button class="primary" id="silence"></button></div></section>
+<footer>SOVIA &nbsp; / &nbsp; KEEPWORD &nbsp; 01 <span>Synthetic bookings · No messages sent · Runs in this tab</span><button id="reset">Reset demo</button></footer>
+</main>
+<dialog id="box" aria-labelledby="dt"><div class="row"><h2 id="dt"></h2><button id="dismiss" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

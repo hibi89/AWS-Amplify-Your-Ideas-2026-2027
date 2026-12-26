@@ -1,0 +1,13 @@
+AWS Agent Toolkit | local installation inventory
+name: aws-amplify
+  version: "3"
+A8363F570D7A59E9E2D8A22CD27ABEFBBC981F142ED408AC5B3BEA0F7DF06663  SKILL.md
+0133ADD013F08B818C1842D2078B2AB50CB63F3BC93C75992DE76FA4F91B09A5  references/getting-started.md
+4BE9E20CAA9A0089BF758E1A535055A94DCAD71569B4DD2578932727704CB93C  references/deployment-deploy.md
+SHA256 / installed Windows files, before line ending normalization
+Runtime: Node v24.22.3
+Static payload / bytes
+app.mjs  12714
+engine.mjs  6952
+index.html  4089
+style.css  8612

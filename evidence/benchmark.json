@@ -1,0 +1,14 @@
+{
+  "pairs": 147,
+  "counts": {
+    "cases": 288,
+    "violations": 64,
+    "screenMissed": 64,
+    "contractMissed": 0,
+    "blockedValid": 0,
+    "falseAlarms": 0,
+    "reproduced": 64
+  },
+  "msToFirstRegressionInLoop": 0.1963000000000079,
+  "node": "v24.22.3"
+}
